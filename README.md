@@ -1,122 +1,123 @@
 # Outside the Box
 
-Outside the Box is a mobile-first nighttime thought companion built for OpenAI Build Week. It gives late-night thoughts somewhere to go, then returns them in a clearer and more actionable form the next morning.
+## Capture the thought. Don't see the time.
 
-## The problem
+Outside the Box is a nighttime thought capture app designed for the moments when ideas, worries, and creative breakthroughs appear right before sleep.
 
-Thoughts that arrive at night are often important but difficult to process clearly. Notes apps preserve the words, but they do not help separate the useful idea from the tired, uncertain way it was captured. Trying to solve the thought immediately can also make it harder to switch off and sleep.
+A business idea.
+A creative concept.
+A problem solution.
+A reminder.
 
-## The solution
+The problem is that capturing these thoughts often requires opening your phone and seeing the exact thing that can interrupt sleep:
 
-Outside the Box creates one deliberately simple flow:
+The time.
 
-1. Tap the quiet black screen and capture the thought exactly as it arrived.
-2. Save it and put it aside for the night.
-3. Preview the morning version when ready.
-4. Compare the original with a concise title, a clearer version of the thought, and one practical next step.
+"3:47 AM"
 
-The nighttime interface removes distractions. The morning view is warmer and more structured, making the transition from capture to clarity feel intentional.
+The brain switches from creativity to calculation:
+"How many hours do I have left?"
 
-## How AI is used
+Outside the Box removes that interruption.
 
-The server sends the nighttime thought to the OpenAI Responses API. Structured Outputs constrain the response to three fields:
+---
 
-```ts
-{
-  title: string;
-  cleanedUpThought: string;
-  oneNextStep: string;
-}
-```
+# The opportunity
 
-The organizer is prompted to preserve the user’s meaning and genuine uncertainty, remove unnecessary filler, avoid invented details, and return one immediately useful action. The original thought is never replaced and remains visible exactly as entered.
+Modern phones are designed to maximize attention.
 
-The API key is read only by the server-side route. It is never included in browser code. A deterministic mock organizer is available automatically during local development when no API key is configured.
+Outside the Box is designed for the opposite moment: when users want to capture something important and return to rest.
 
-## Technology
+Millions of people experience nighttime overthinking, creative bursts, and ideas they do not want to lose.
 
-- Next.js 16 App Router
-- React 19 and TypeScript
-- Tailwind CSS 4
-- OpenAI JavaScript SDK and Responses API
-- Zod request validation and Structured Output validation
-- Browser `localStorage` for device-local persistence
+The app turns these moments into a private morning reflection habit.
 
-## Architecture
+---
 
-```text
-Night capture
-    ↓
-POST /api/organize
-    ↓
-Validate request with Zod
-    ↓
-OpenAI Responses API ── or ── development mock
-    ↓
-Validate structured result
-    ↓
-Save original + result to localStorage
-    ↓
-Resting confirmation → morning view
-```
+# The experience
 
-The UI depends on the `ThoughtOrganizer` interface in `src/lib/thought.ts`. The browser adapter, server route, prompt, response schemas, and mock fallback are isolated, so the organizer implementation can change without rebuilding the experience.
+## Night Capture
 
-## Run locally
+A minimal environment:
 
-Requirements:
+- No visible clock
+- No distracting interface
+- No notifications
+- Instant thought capture
 
-- Node.js 20 or newer
-- npm
+The goal is not to become productive at night.
 
-Install and start the development server:
+The goal is to save the thought and continue sleeping.
 
-```bash
-npm install
-npm run dev
-```
+## Morning Clarity
 
-Open [http://localhost:3000](http://localhost:3000). Without an API key, development mode uses the mock organizer.
+The next morning, users return to their thoughts.
 
-## Enable the OpenAI organizer
+Instead of a collection of unfinished notes, AI helps transform them into:
 
-1. Copy the example environment file:
+- meaningful titles
+- clearer thoughts
+- practical next steps
 
-   ```powershell
-   Copy-Item .env.example .env.local
-   ```
+The original thought is always preserved.
 
-   On macOS or Linux:
+---
 
-   ```bash
-   cp .env.example .env.local
-   ```
+# AI as a personal reflection layer
 
-2. Add your key to `.env.local`:
+The AI does not replace the user's thinking.
 
-   ```dotenv
-   OPENAI_API_KEY=your_api_key_here
-   OPENAI_MODEL=gpt-5.6-luna
-   ```
+It helps users understand what their tired nighttime brain was trying to capture.
 
-3. Restart the development server:
+Examples:
 
-   ```bash
-   npm run dev
-   ```
+- Turning fragmented ideas into clear concepts
+- Separating tasks from ideas
+- Identifying important thoughts worth revisiting
 
-`OPENAI_MODEL` is optional and defaults to `gpt-5.6-luna`. Never rename the key to use a `NEXT_PUBLIC_` prefix. `.env.local` is ignored by Git.
+---
 
-## Privacy and prototype scope
+# Long-term product vision
 
-- The API receives only the thought submitted for organization.
-- Thoughts and organized results are stored in `localStorage` on the current browser.
-- There are no accounts, analytics, cloud database, or cross-device sync in this prototype.
-- Production returns a configuration error when no API key is present rather than silently serving mock output.
+Outside the Box can become a private second brain for moments when conscious thinking becomes quieter.
 
-## Verify a production build
+Future possibilities:
 
-```bash
-npm run lint
-npm run build
-```
+- Voice capture
+- Dream journaling
+- Advanced idea development
+- Personal thought history
+- Secure private archives
+- Apple Watch support
+- Personalized AI reflection
+
+The core principle remains:
+
+Capture without interruption.
+
+---
+
+# Business model
+
+The product can follow a freemium model:
+
+Free:
+- Night capture
+- Morning review
+- Basic organization
+
+Premium:
+- Unlimited history
+- Advanced AI organization
+- Voice capture
+- Secure archives
+- Export tools
+- Personal thought insights
+
+The goal is to create a product users build a nightly habit around.
+
+---
+
+# Technology
+
+...
