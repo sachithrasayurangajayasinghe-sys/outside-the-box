@@ -120,4 +120,33 @@ The goal is to create a product users build a nightly habit around.
 
 # Technology
 
-...
+# Technology
+
+Outside the Box is built as a mobile-first AI web application using:
+
+- Next.js 16 App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- OpenAI JavaScript SDK
+- OpenAI Responses API
+- Structured Outputs
+- Zod validation
+- Browser localStorage for private device-local persistence
+
+---
+
+# How AI is used
+
+AI is the morning reflection layer of Outside the Box.
+
+The user’s original nighttime thought is sent securely to a server-side OpenAI integration.
+
+The AI returns three structured fields:
+
+```ts
+{
+  title: string;
+  cleanedUpThought: string;
+  oneNextStep: string;
+}
